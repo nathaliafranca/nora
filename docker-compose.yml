@@ -1,0 +1,70 @@
+# Full stack: Postgres + Qdrant + API + web. Optional local LLM with `--profile ollama`.
+#
+#   cp .env.example .env            # fill NORA_SECRET_KEY and NORA_DEMO_PASSWORD
+#   docker compose up -d --build
+#   docker compose run --rm backend python -m scripts.seed_demo
+#   open http://localhost:3000
+#
+# Local model:  docker compose --profile ollama up -d
+#               docker compose exec ollama ollama pull qwen2.5:3b
+#               and set NORA_LLM_BASE_URL=http://ollama:11434 in .env
+
+services:
+  postgres:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_USER: nora
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nora-local-only}
+      POSTGRES_DB: nora
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nora"]
+      interval: 5s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    volumes:
+      - qdrant-data:/qdrant/storage
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: .env
+    environment:
+      NORA_DATABASE_URL: postgresql+psycopg://nora:${POSTGRES_PASSWORD:-nora-local-only}@postgres:5432/nora
+      NORA_QDRANT_URL: http://qdrant:6333
+      NORA_FILES_DIR: /app/backend/data/files
+      NORA_EMBEDDING_CACHE_DIR: /app/backend/data/models
+    volumes:
+      - backend-data:/app/backend/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  frontend:
+    build: ./frontend
+    environment:
+      NORA_API_URL: http://backend:8000
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  ollama:
+    image: ollama/ollama
+    profiles: ["ollama"]
+    volumes:
+      - ollama-models:/root/.ollama
+
+volumes:
+  postgres-data:
+  qdrant-data:
+  backend-data:
+  ollama-models:

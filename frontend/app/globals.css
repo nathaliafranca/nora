@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/*
+  NORA visual identity — first proposal (to be validated before becoming a design system).
+  Warm paper background, deep sage as the brand color, apricot as a human accent.
+  Fraunces (serif with personality) for headings, Inter for interface text.
+*/
+@theme {
+  --color-paper: #fbf8f3;
+  --color-surface: #ffffff;
+  --color-ink: #1e1b2b;
+  --color-muted: #6b6678;
+  --color-line: #e9e3da;
+  --color-brand: #2e6a5c;
+  --color-brand-strong: #1f4e43;
+  --color-brand-soft: #e3efea;
+  --color-accent: #e8935a;
+  --color-accent-soft: #fcebdd;
+  --color-danger: #b4442f;
+  --color-danger-soft: #f8e1dc;
+  --color-warning: #9a6a14;
+  --color-warning-soft: #fbefd6;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --radius-card: 1rem;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@keyframes nora-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.nora-dot {
+  animation: nora-pulse 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nora-dot { animation: none; }
+}

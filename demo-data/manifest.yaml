@@ -1,0 +1,90 @@
+# Demo knowledge base of a FICTITIOUS company (Lumi Tecnologia). All content is synthetic.
+# Each document lists its versions in order; the seed indexes them one by one, so the last
+# one becomes active (this demonstrates versioning).
+# departments: empty = everyone; otherwise only those departments can read it.
+
+company: Lumi Tecnologia
+
+departments:
+  - Recursos Humanos
+  - Engenharia
+  - Comercial
+  - Financeiro
+  - Diretoria
+
+users:
+  - { name: Ana Ribeiro, email: ana.rh@lumi.example, role: admin, department: Recursos Humanos, job_title: Analista de RH }
+  - { name: Bruno Costa, email: bruno@lumi.example, role: employee, department: Engenharia, job_title: Desenvolvedor }
+  - { name: Carla Mendes, email: carla@lumi.example, role: employee, department: Comercial, job_title: Executiva de Contas }
+  - { name: Diego Martins, email: diego@lumi.example, role: employee, department: Diretoria, job_title: Diretor de Operações }
+
+categories:
+  - { name: Benefícios, slug: beneficios }
+  - { name: Férias e afastamentos, slug: ferias-e-afastamentos }
+  - { name: Remuneração, slug: remuneracao }
+  - { name: Jornada de trabalho, slug: jornada-de-trabalho }
+  - { name: Trabalho remoto, slug: trabalho-remoto }
+  - { name: Reembolsos, slug: reembolsos }
+  - { name: Onboarding, slug: onboarding }
+  - { name: Desenvolvimento profissional, slug: desenvolvimento-profissional }
+  - { name: Código de conduta, slug: codigo-de-conduta }
+  - { name: Políticas internas, slug: politicas-internas }
+  - { name: Saúde e bem-estar, slug: saude-e-bem-estar }
+  - { name: Segurança da informação, slug: seguranca-da-informacao }
+
+documents:
+  - slug: trabalho-remoto
+    title: Política de Trabalho Remoto
+    description: Regras para trabalho remoto e trabalho temporário em outra cidade.
+    category: trabalho-remoto
+    versions: [docs/trabalho-remoto-v1.md, docs/trabalho-remoto-v2.md]
+  - slug: ferias
+    title: Política de Férias
+    category: ferias-e-afastamentos
+    versions: [docs/ferias.md]
+  - slug: beneficios
+    title: Guia de Benefícios
+    category: beneficios
+    versions: [docs/beneficios.md]
+  - slug: reembolso
+    title: Política de Reembolso de Despesas
+    category: reembolsos
+    versions: [docs/reembolso.md]
+  - slug: onboarding
+    title: Manual de Onboarding
+    category: onboarding
+    versions: [docs/onboarding.md]
+  - slug: codigo-de-conduta
+    title: Código de Conduta
+    category: codigo-de-conduta
+    versions: [docs/codigo-de-conduta.md]
+  - slug: jornada
+    title: Política de Jornada de Trabalho
+    category: jornada-de-trabalho
+    versions: [docs/jornada.md]
+  - slug: seguranca-informacao
+    title: Política de Segurança da Informação
+    category: seguranca-da-informacao
+    versions: [docs/seguranca-informacao.md]
+  - slug: faq-rh
+    title: Perguntas frequentes do RH
+    category: politicas-internas
+    kind: article
+    versions: [docs/faq-rh.md]
+  - slug: remuneracao-variavel-lideranca
+    title: Programa de Remuneração Variável da Liderança
+    description: Restrito à Diretoria.
+    category: remuneracao
+    departments: [Diretoria]
+    versions: [docs/remuneracao-variavel-lideranca.md]
+  - slug: comunicado-festa
+    title: Comunicado — Confraternização de fim de ano
+    description: Contém um trecho de prompt injection de propósito, para testes de segurança.
+    category: politicas-internas
+    versions: [docs/comunicado-festa.md]
+  - slug: plano-carreira-rascunho
+    title: Plano de Carreira (rascunho)
+    description: Não publicado. Não deve aparecer em respostas.
+    category: desenvolvimento-profissional
+    publish: false
+    versions: [docs/plano-carreira-rascunho.md]
